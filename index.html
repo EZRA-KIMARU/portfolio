@@ -135,6 +135,23 @@
       padding: 4.5rem 0 3rem;
     }
 
+    .hero-layout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .profile-photo {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 3px solid var(--accent);
+      flex-shrink: 0;
+    }
+
     .eyebrow {
       color: var(--accent);
       font-weight: 600;
@@ -307,6 +324,18 @@
       font-size: 0.9rem;
       text-align: center;
     }
+
+    @media (max-width: 720px) {
+      .hero-layout {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .contact-strip,
+      .hero-actions {
+        justify-content: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -329,20 +358,26 @@
 
   <main id="top" class="container">
     <section class="hero" style="border-top: none;">
-      <p class="eyebrow">Nairobi, Kenya</p>
-      <h1>Ezra Kimaru</h1>
-      <p class="role-subtitle">Medical Engineering</p>
-      <p class="summary">
-        Motivated and detail-oriented Medical Engineering graduate from Kirinyaga University with a strong foundation in biomedical instrumentation, medical equipment maintenance, electronics, and healthcare technology. Hands-on experience in the installation, preventive maintenance, troubleshooting, and repair of medical equipment gained through industrial attachment. Strong analytical and problem-solving skills with a commitment to ensuring the safe, reliable, and efficient operation of medical devices. Eager to contribute technical expertise and continue growing professionally in the biomedical engineering field.
-      </p>
-      <div class="contact-strip">
-        <span>Email: <a href="mailto:ezrakimaru254@gmail.com">ezrakimaru254@gmail.com</a></span>
-        <span>Phone: <a href="tel:+254722715228">+254 722 715 228</a></span>
-        <span>Location: Nairobi, Kenya</span>
-      </div>
-      <div class="hero-actions">
-        <a href="#projects" class="btn-link primary">View Project</a>
-        <a href="#contact" class="btn-link">Contact Me</a>
+      <div class="hero-layout">
+        <div>
+          <p class="eyebrow">Nairobi, Kenya</p>
+          <h1>Ezra Kimaru</h1>
+          <p class="role-subtitle">Medical Engineering</p>
+          <p class="summary">
+            Motivated and detail-oriented Medical Engineering graduate from Kirinyaga University with a strong foundation in biomedical instrumentation, medical equipment maintenance, electronics, and healthcare technology. Hands-on experience in the installation, preventive maintenance, troubleshooting, and repair of medical equipment gained through industrial attachment. Strong analytical and problem-solving skills with a commitment to ensuring the safe, reliable, and efficient operation of medical devices. Eager to contribute technical expertise and continue growing professionally in the biomedical engineering field.
+          </p>
+          <div class="contact-strip">
+            <span>Email: <a href="mailto:ezrakimaru254@gmail.com">ezrakimaru254@gmail.com</a></span>
+            <span>Phone: <a href="tel:+254722715228">+254 722 715 228</a></span>
+            <span>Location: Nairobi, Kenya</span>
+          </div>
+          <div class="hero-actions">
+            <a href="#projects" class="btn-link primary">View Project</a>
+            <a href="#contact" class="btn-link">Contact Me</a>
+          </div>
+        </div>
+
+        <img src="profile.jpg" alt="Ezra Kimaru" class="profile-photo" />
       </div>
     </section>
 
