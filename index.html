@@ -14,8 +14,6 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-ink: #0f172a;
-      --whatsapp: #25d366;
-      --whatsapp-ink: #052e16;
       --radius: 12px;
       --max-w: 1000px;
     }
@@ -29,8 +27,6 @@
         --muted: #475569;
         --accent: #0284c7;
         --accent-ink: #ffffff;
-        --whatsapp: #16a34a;
-        --whatsapp-ink: #ffffff;
       }
     }
 
@@ -164,6 +160,15 @@
       flex-shrink: 0;
     }
 
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+
     .hero h1 {
       font-size: clamp(2rem, 5vw, 3rem);
       line-height: 1.15;
@@ -282,48 +287,10 @@
       font-weight: 500;
     }
 
-    .contact-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr);
-      gap: 2rem;
-      align-items: start;
-    }
-
     .contact-form {
       display: grid;
       gap: 1rem;
-    }
-
-    .whatsapp-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.35rem;
-      display: grid;
-      gap: 0.85rem;
-    }
-
-    .whatsapp-card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .btn-whatsapp {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.65rem 1.1rem;
-      border-radius: 8px;
-      font-weight: 600;
-      background: var(--whatsapp);
-      color: var(--whatsapp-ink);
-      transition: opacity 0.2s ease;
-    }
-
-    .btn-whatsapp:hover {
-      text-decoration: none;
-      opacity: 0.92;
+      max-width: 540px;
     }
 
     .field {
@@ -376,10 +343,6 @@
       .hero-actions {
         justify-content: center;
       }
-
-      .contact-layout {
-        grid-template-columns: 1fr;
-      }
     }
   </style>
 </head>
@@ -404,10 +367,11 @@
     <section class="hero" style="border-top: none;">
       <div class="hero-layout">
         <div>
+          <p class="eyebrow">Nairobi, Kenya</p>
           <h1>Ezra Kimaru</h1>
           <p class="role-subtitle">Medical Engineering</p>
           <p class="summary">
-            Motivated and detail-oriented Medical Engineering graduate from Kirinyaga University with a strong foundation in biomedical instrumentation, medical equipment maintenance, electronics and healthcare technology. Hands-on experience in the installation, preventive maintenance, troubleshooting and repair of medical equipment gained through industrial attachment. Strong analytical and problem-solving skills with a commitment to ensuring the safe, reliable and efficient operation of medical devices. Eager to contribute technical expertise and continue growing professionally in the biomedical engineering field.
+            Motivated and detail-oriented Medical Engineering graduate from Kirinyaga University with a strong foundation in biomedical instrumentation, medical equipment maintenance, electronics, and healthcare technology. Hands-on experience in the installation, preventive maintenance, troubleshooting, and repair of medical equipment gained through industrial attachment. Strong analytical and problem-solving skills with a commitment to ensuring the safe, reliable, and efficient operation of medical devices. Eager to contribute technical expertise and continue growing professionally in the biomedical engineering field.
           </p>
           <div class="contact-strip">
             <span>Email: <a href="mailto:ezrakimaru254@gmail.com">ezrakimaru254@gmail.com</a></span>
@@ -426,7 +390,7 @@
 
     <section id="education">
       <h2>Education</h2>
-      <p class="section-sub">Academic background.</p>
+      <p class="section-sub">Academic background in medical engineering.</p>
       <article class="card">
         <h3>Bachelor of Technology in Medical Engineering</h3>
         <p class="meta">Kirinyaga University (KyU) (2021-2026)</p>
@@ -501,45 +465,27 @@
 
     <section id="contact">
       <h2>Contact</h2>
-      <p class="section-sub">Send a direct message below or reach out instantly on WhatsApp.</p>
-      <div class="contact-layout">
-        <form id="contact-form" class="contact-form">
-          <input type="hidden" name="access_key" value="378bf3c7-52bf-48e0-b3b3-e8ac9738d765" />
-          <input type="hidden" name="subject" value="New Message from Ezra Kimaru Portfolio" />
-          <input type="checkbox" name="botcheck" style="display: none;" />
+      <p class="section-sub">Send a direct message below and it will be delivered straight to my email.</p>
+      <form id="contact-form" class="contact-form">
+        <input type="hidden" name="access_key" value="378bf3c7-52bf-48e0-b3b3-e8ac9738d765" />
+        <input type="hidden" name="subject" value="New Message from Ezra Kimaru Portfolio" />
+        <input type="checkbox" name="botcheck" style="display: none;" />
 
-          <div class="field">
-            <label for="sender-name">Your Name</label>
-            <input id="sender-name" name="name" type="text" required />
-          </div>
-          <div class="field">
-            <label for="sender-email">Your Email</label>
-            <input id="sender-email" name="email" type="email" required />
-          </div>
-          <div class="field">
-            <label for="sender-msg">Message</label>
-            <textarea id="sender-msg" name="message" rows="4" required></textarea>
-          </div>
-          <button type="submit" id="submit-btn" class="primary">Send Message</button>
-          <p id="form-status" role="status" aria-live="polite"></p>
-        </form>
-
-        <aside class="whatsapp-card">
-          <h3>Direct WhatsApp</h3>
-          <p>Prefer a quick chat or call? Message me directly on WhatsApp at <strong>+254 722 715 228</strong>.</p>
-          <a
-            href="https://wa.me/254722715228?text=Hello%20Ezra%2C%20I%20visited%20your%20Medical%20Engineering%20portfolio%20and%20would%20like%20to%20connect."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-whatsapp"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
-            </svg>
-            Chat on WhatsApp
-          </a>
-        </aside>
-      </div>
+        <div class="field">
+          <label for="sender-name">Your Name</label>
+          <input id="sender-name" name="name" type="text" required />
+        </div>
+        <div class="field">
+          <label for="sender-email">Your Email</label>
+          <input id="sender-email" name="email" type="email" required />
+        </div>
+        <div class="field">
+          <label for="sender-msg">Message</label>
+          <textarea id="sender-msg" name="message" rows="4" required></textarea>
+        </div>
+        <button type="submit" id="submit-btn" class="primary">Send Message</button>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </form>
     </section>
   </main>
 
