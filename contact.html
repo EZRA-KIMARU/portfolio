@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Ezra Kimaru</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="index.html" class="brand">Ezra Kimaru</a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="education.html">Education</a></li>
+          <li><a href="attachment.html">Attachment</a></li>
+          <li><a href="equipment.html">Equipment</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="certifications.html">Certifications</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-section">
+      <h1>Contact</h1>
+      <p class="section-sub">Send a direct message below and it will be delivered straight to my email.</p>
+      <div class="contact-strip">
+        <span>Email: <a href="mailto:ezrakimaru254@gmail.com">ezrakimaru254@gmail.com</a></span>
+        <span>Phone: <a href="tel:+254722715228">+254 722 715 228</a></span>
+        <span>Location: Nairobi, Kenya</span>
+      </div>
+
+      <form id="contact-form" class="contact-form">
+        <input type="hidden" name="access_key" value="378bf3c7-52bf-48e0-b3b3-e8ac9738d765" />
+        <input type="hidden" name="subject" value="New Message from Ezra Kimaru Portfolio" />
+        <input type="checkbox" name="botcheck" style="display: none;" />
+
+        <div class="field">
+          <label for="sender-name">Your Name</label>
+          <input id="sender-name" name="name" type="text" required />
+        </div>
+        <div class="field">
+          <label for="sender-email">Your Email</label>
+          <input id="sender-email" name="email" type="email" required />
+        </div>
+        <div class="field">
+          <label for="sender-msg">Message</label>
+          <textarea id="sender-msg" name="message" rows="4" required></textarea>
+        </div>
+        <button type="submit" id="submit-btn" class="primary">Send Message</button>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Ezra Kimaru | Medical Engineering | Nairobi, Kenya</p>
+    </div>
+  </footer>
+
+  <script>
+    const contactForm = document.getElementById("contact-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const formStatus = document.getElementById("form-status");
+
+    contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      formStatus.textContent = "";
+
+      const formData = new FormData(contactForm);
+      const payload = Object.fromEntries(formData.entries());
+
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          formStatus.textContent = "Message sent successfully! Thank you for reaching out.";
+          contactForm.reset();
+        } else {
+          formStatus.textContent = result.message || "Could not send message. Please email ezrakimaru254@gmail.com directly.";
+        }
+      } catch {
+        formStatus.textContent = "Network error. Please try again or email ezrakimaru254@gmail.com.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Message";
+      }
+    });
+  </script>
+</body>
+</html>
